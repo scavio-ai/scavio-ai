@@ -4,16 +4,13 @@ Scavio search and page-extraction tools for the [Vercel AI SDK](https://sdk.verc
 SDK agent real-time search across Google, YouTube, Reddit, Amazon, Walmart, TikTok, and Instagram --
 plus `scavio_extract`, which reads any URL, and opt-in tools that map, crawl or batch-extract whole sites -- via the [Scavio](https://scavio.dev) API.
 
-**This package exposes a curated subset of the Scavio API**, chosen for agent
-use: 13 tools by default -- 12 over 7 platforms, plus the core `extract` endpoint, which
-belongs to no platform -- and 5 opt-in website tools (map, crawl, batch) on top. The full surface is 195 endpoints across 31 platforms,
-adding X, LinkedIn, TikTok Shop, eBay, Target, Home Depot, Zillow, Redfin,
-Booking, Airbnb, Tripadvisor, Yelp, Indeed, Glassdoor, the App Store, Google
-Play, SEC, Companies House, G2, Capterra, Google Ads, Meta Ad Library, Threads,
-Kuaishou and the Google verticals (Maps, Shopping, News, Flights, Hotels,
-Trends, AI Mode). To reach all of them, point your agent at the
-[Scavio MCP server](https://scavio.dev/docs/mcp-server) at `mcp.scavio.dev` --
-191 tools over every endpoint, nothing to vendor.
+**Every Scavio endpoint, 2,400+ on 337 platforms**, through `scavioAgentTools()`: three tools
+(`search_tools`, `get_tool_details`, `call_tool`) that search, describe and call any endpoint, or
+`scavioPlatformTools([...])` for every endpoint of named platforms as its own tool -- see
+[Every endpoint](#every-endpoint-agent-tools-and-platform-tools). On top of that, named tools for the most common sources:
+13 by default -- 12 over 7 platforms, plus the core `extract` endpoint, which belongs to no
+platform -- grocery and sporting-goods tools (HEB, Kroger, Decathlon), and 5 opt-in website
+tools (map, crawl, batch).
 
 Credits are not uniform: most calls cost 1, YouTube search costs 2 and
 transcript costs 5, Instagram costs 1 or 2 depending on the endpoint (up to 10
@@ -111,12 +108,8 @@ const page = await generateText({
 renders JavaScript-built pages (1 credit), and `ultra` reaches the hardest pages (2 credits). Only a successful read is billed - a dead link, a bot wall or
 a timeout costs nothing. See [the extract docs](https://scavio.dev/docs/extract).
 
-These tools cover the most common surfaces. The full Scavio API - 195 endpoints across 31 platforms
-(Google, YouTube, Amazon, Walmart, Reddit, TikTok, TikTok Shop, Instagram, X, LinkedIn, eBay, Target,
-Home Depot, Zillow, Redfin, Booking, Airbnb, Tripadvisor, Yelp, Indeed, Glassdoor, the App Store,
-Google Play, SEC, Companies House, G2, Capterra, Google Ads, Meta Ad Library, Threads and Kuaishou),
-plus `extract` - is available directly through the
-[`scavio`](https://www.npmjs.com/package/scavio) SDK or the [MCP server](https://scavio.dev/docs).
+These tools cover the most common surfaces. Every other Scavio endpoint (2,400+ on 337 platforms)
+is one call away through `scavioAgentTools()` and `scavioPlatformTools()` below.
 
 ## Every endpoint: agent tools and platform tools
 
