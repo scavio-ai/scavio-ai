@@ -669,3 +669,4 @@ export function scavioTools(config?: ScavioToolConfig) {
       : {}),
   };
 }
+export { scavioAgentTools, scavioPlatformTools, scavioToolName, type ScavioCatalogConfig } from "./catalog.js";

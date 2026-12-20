@@ -118,6 +118,30 @@ Google Play, SEC, Companies House, G2, Capterra, Google Ads, Meta Ad Library, Th
 plus `extract` - is available directly through the
 [`scavio`](https://www.npmjs.com/package/scavio) SDK or the [MCP server](https://scavio.dev/docs).
 
+## Every endpoint: agent tools and platform tools
+
+`scavioTools()` gives a model the hand-written tools above. Two more functions reach every Scavio endpoint (2,400+ on 337 platforms), from the tool list bundled with the `scavio` package. Both are async because that list is decoded on first use.
+
+```ts
+import { generateText, stepCountIs } from "ai";
+import { openai } from "@ai-sdk/openai";
+import { scavioAgentTools, scavioPlatformTools } from "@scavio/ai-sdk";
+
+// Three tools that reach all of them: search_tools, get_tool_details, call_tool.
+// The model searches for the right endpoint, reads its inputs and calls it.
+const { text } = await generateText({
+  model: openai("gpt-5-mini"),
+  tools: await scavioAgentTools(),
+  stopWhen: stepCountIs(6),
+  prompt: "What is Costco charging for regular gas near 98052?",
+});
+
+// Or every endpoint of a few platforms as its own tool: scavio_costco_gas, scavio_walmart_reviews, ...
+const tools = await scavioPlatformTools(["costco", "walmart"]);
+```
+
+Searching and reading a tool's details are free; calling a tool bills that endpoint's credits, stated in its description. An input the API refuses comes back with the tool's schema and is not charged, and errors come back as `{ error }`. Keep platform lists short: each tool's definition is sent to the model on every step, which is what the three agent tools avoid. Needs `ai` 5 or later.
+
 ## Map, crawl and batch
 
 Five opt-in tools for whole sites: `scavioTools()` adds them with
